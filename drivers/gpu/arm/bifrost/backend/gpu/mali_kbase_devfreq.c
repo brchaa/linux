@@ -707,7 +707,7 @@ void kbase_devfreq_term(struct kbase_device *kbdev)
 	kbase_devfreq_term_core_mask_table(kbdev);
 
 #if IS_ENABLED(CONFIG_DEVFREQ_THERMAL)
-	if (!kbdev->model_data)
+	if (!kbdev->devfreq_profile.is_cooling_device && !kbdev->model_data)
 		kbase_ipa_term(kbdev);
 	kfree(kbdev->model_data);
 #endif
