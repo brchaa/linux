@@ -63,4 +63,20 @@
 			status = "okay";
 		};
 	};
+
+	fragment@7 {
+		target = <&dsi0_in_vp1>;
+
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	fragment@8 {
+		target = <&route_dsi0>;
+
+		__overlay__ {
+			status = "okay";
+		};
+	};
 };
