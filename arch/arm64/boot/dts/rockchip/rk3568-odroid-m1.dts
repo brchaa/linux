@@ -106,7 +106,7 @@
 		simple-audio-card,name = "ODROID-M1-FRONT";
 		simple-audio-card,format = "i2s";
 		simple-audio-card,mclk-fs = <256>;
-		simple-audio-card,hp-det-gpio = <&gpio0 RK_PB0 GPIO_ACTIVE_LOW>;
+		simple-audio-card,hp-det-gpio = <&gpio0 RK_PB0 GPIO_ACTIVE_HIGH>;
 		simple-audio-card,widgets =
 			"Headphone", "Headphones";
 		pinctrl-names = "default";
