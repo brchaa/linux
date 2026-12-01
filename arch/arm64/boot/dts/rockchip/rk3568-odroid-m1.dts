@@ -102,16 +102,24 @@
 	};
 
 	rk809_sound: rk809-sound {
-		compatible = "rockchip,multicodecs-card";
-		rockchip,card-name = "ODROID-M1-FRONT";
-		hp-det-gpio = <&gpio0 RK_PB0 GPIO_ACTIVE_LOW>;
-		rockchip,format = "i2s";
-		rockchip,mclk-fs = <256>;
-		rockchip,cpu = <&i2s1_8ch>;
-		rockchip,codec = <&rk809_codec>;
+		compatible = "simple-audio-card";
+		simple-audio-card,name = "ODROID-M1-FRONT";
+		simple-audio-card,format = "i2s";
+		simple-audio-card,mclk-fs = <256>;
+		simple-audio-card,hp-det-gpio = <&gpio0 RK_PB0 GPIO_ACTIVE_LOW>;
+		simple-audio-card,widgets =
+			"Headphone", "Headphones";
 		pinctrl-names = "default";
 		pinctrl-0 = <&hp_det>;
 		status = "okay";
+
+		simple-audio-card,cpu {
+			sound-dai = <&i2s1_8ch>;
+		};
+
+		simple-audio-card,codec {
+			sound-dai = <&rk809_codec 0>;
+		};
 	};
 
 	pcie30_avdd0v9: pcie30-avdd0v9 {
@@ -893,6 +901,7 @@
 };
 
 &rknpu {
+	interrupt-names = "npu_irq";
 	rknpu-supply = <&vdd_npu>;
 	status = "okay";
 };
